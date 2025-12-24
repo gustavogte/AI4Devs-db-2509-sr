@@ -18,7 +18,15 @@ export const validateEmail = (email: string) => {
 };
 
 export const validatePhone = (phone: string) => {
-    if (phone && !PHONE_REGEX.test(phone)) {
+    // Phone is optional, so empty string, null, or undefined should pass
+    if (!phone || phone.trim() === '') {
+        return;
+    }
+    
+    // Remove spaces, dashes, and other non-digit characters for validation
+    const cleanedPhone = phone.replace(/[\s\-\(\)]/g, '');
+    
+    if (!PHONE_REGEX.test(cleanedPhone)) {
         throw new Error('Invalid phone');
     }
 };

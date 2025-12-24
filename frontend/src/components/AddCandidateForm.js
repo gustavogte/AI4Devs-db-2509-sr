@@ -140,9 +140,17 @@ const AddCandidateForm = () => {
                                 <Form.Control
                                     type="tel"
                                     name="phone"
-                                    onChange={(e) => setCandidate({ ...candidate, phone: e.target.value })}
+                                    placeholder="612345678 (9 dígitos, empieza con 6, 7 o 9)"
+                                    onChange={(e) => {
+                                        // Remove spaces, dashes, and other non-digit characters
+                                        const cleanedPhone = e.target.value.replace(/[\s\-\(\)]/g, '');
+                                        setCandidate({ ...candidate, phone: cleanedPhone });
+                                    }}
                                     className="form-control shadow-sm"
                                 />
+                                <Form.Text className="text-muted">
+                                    Formato: 9 dígitos empezando con 6, 7 o 9 (ej: 612345678). Campo opcional.
+                                </Form.Text>
                             </Form.Group>
                             <Form.Group controlId="address">
                                 <Form.Label>Dirección</Form.Label>

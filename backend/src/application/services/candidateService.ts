@@ -5,6 +5,15 @@ import { WorkExperience } from '../../domain/models/WorkExperience';
 import { Resume } from '../../domain/models/Resume';
 
 export const addCandidate = async (candidateData: any) => {
+    // Normalize phone number: remove spaces, dashes, and other non-digit characters
+    if (candidateData.phone) {
+        candidateData.phone = candidateData.phone.replace(/[\s\-\(\)]/g, '');
+        // If after cleaning it's empty, set to null
+        if (candidateData.phone === '') {
+            candidateData.phone = null;
+        }
+    }
+    
     try {
         validateCandidateData(candidateData); // Validar los datos del candidato
     } catch (error: any) {
